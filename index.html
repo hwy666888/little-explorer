@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>小小的世界纪录成长的我</title>
+    <!-- PWA Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="小小记录">
+    <meta name="theme-color" content="#fffbeb">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #fffbeb;
+            overflow: hidden;
+            margin: 0;
+            color: #431407;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-cartoon {
+            font-family: 'ZCOOL KuaiLe', cursive;
+        }
+        .view-transition {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 251, 235, 0) 100%);
+        }
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0) rotate(0); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) translateX(50px) rotate(360deg); opacity: 0; }
+        }
+        .bubble {
+            position: absolute;
+            bottom: -50px;
+            background: rgba(251, 191, 36, 0.2);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .polaroid {
+            background: white;
+            padding: 1rem;
+            padding-bottom: 3rem;
+            box-shadow: 0 10px 25px -5px rgba(67, 20, 7, 0.1), 0 8px 10px -6px rgba(67, 20, 7, 0.1);
+            transform: rotate(-1deg);
+            transition: all 0.5s ease;
+        }
+        .polaroid:hover {
+            transform: rotate(1deg) scale(1.02) translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(67, 20, 7, 0.15);
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div class="particles">
+        <div class="bubble" style="left: 10%; width: 40px; height: 40px; animation-delay: 0s;"></div>
+        <div class="bubble" style="left: 30%; width: 60px; height: 60px; animation-delay: 2s;"></div>
+        <div class="bubble" style="left: 50%; width: 30px; height: 30px; animation-delay: 4s;"></div>
+        <div class="bubble" style="left: 70%; width: 80px; height: 80px; animation-delay: 6s;"></div>
+        <div class="bubble" style="left: 90%; width: 50px; height: 50px; animation-delay: 1s;"></div>
+    </div>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

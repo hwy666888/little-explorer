@@ -1,0 +1,8 @@
+
+{
+  "name": "小小探险家的足迹 - Little Explorer",
+  "description": "一个美丽的卡通风格孩子旅行照片存储与分享平台，支持多国地图点亮及足迹管理。",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
